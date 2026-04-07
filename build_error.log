@@ -1,0 +1,151 @@
+
+> funcao-execel@1.0.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 9 errors:
+./src/app/import-test/page.tsx
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/import-test/page.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/import-test/page.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Server Component]
+
+
+./src/app/layout.tsx
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+
+./src/app/page.tsx
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+
+./src/modules/import-export/components/upload/FileUploader.tsx
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+Import traces:
+  Client Component Browser:
+    ./src/modules/import-export/components/upload/FileUploader.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/modules/import-export/components/upload/FileUploader.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Server Component]
+
+
+./src/modules/import-export/core/ai/VertexMapper.ts
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+Import traces:
+  Client Component Browser:
+    ./src/modules/import-export/core/ai/VertexMapper.ts [Client Component Browser]
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component Browser]
+    ./src/app/import-test/page.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/modules/import-export/core/ai/VertexMapper.ts [Client Component SSR]
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component SSR]
+    ./src/app/import-test/page.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Server Component]
+
+
+./src/modules/import-export/core/pipeline/DataTransformer.ts
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+Import traces:
+  Client Component Browser:
+    ./src/modules/import-export/core/pipeline/DataTransformer.ts [Client Component Browser]
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component Browser]
+    ./src/app/import-test/page.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/modules/import-export/core/pipeline/DataTransformer.ts [Client Component SSR]
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component SSR]
+    ./src/app/import-test/page.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Server Component]
+
+
+./src/modules/import-export/core/pipeline/StreamingParser.ts
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+Import traces:
+  Client Component Browser:
+    ./src/modules/import-export/core/pipeline/StreamingParser.ts [Client Component Browser]
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component Browser]
+    ./src/app/import-test/page.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/modules/import-export/core/pipeline/StreamingParser.ts [Client Component SSR]
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component SSR]
+    ./src/app/import-test/page.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Server Component]
+
+
+./src/modules/import-export/hooks/useImportPipeline.ts
+Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)
+The CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.
+The module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the "type" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.
+In some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax.
+
+Import traces:
+  Client Component Browser:
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component Browser]
+    ./src/app/import-test/page.tsx [Client Component Browser]
+    ./src/app/import-test/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/modules/import-export/hooks/useImportPipeline.ts [Client Component SSR]
+    ./src/app/import-test/page.tsx [Client Component SSR]
+    ./src/app/import-test/page.tsx [Server Component]
+
+
+./src/app/layout.tsx:1:1
+Module not found: Can't resolve '../globals.css'
+[0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m [32m'../globals.css'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 2 |[39m [36mimport[39m type { [33mMetadata[39m } [36mfrom[39m [32m'next'[39m[33m;[39m
+ [90m 3 |[39m
+ [90m 4 |[39m [36mexport[39m [36mconst[39m metadata[33m:[39m [33mMetadata[39m [33m=[39m {[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/app/layout.tsx:1:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

@@ -1,0 +1,46 @@
+# Import/Export Module MVP - Parser Real Implementation
+
+Este plano de implementação adiciona leitura real de arquivos CSV e Excel via `papaparse` e `xlsx`, preparando o ambiente de testes do módulo de importação.
+
+## User Review Required
+
+> [!NOTE]
+> Por favor, revise a estrutura sugerida para a página de testes em `src/app/import-test/page.tsx` e o suporte simplificado a Excel (que armazena temporariamente o buffer em memória já que a biblioteca `xlsx` padrão não oferece streaming nativo gratuito no browser).
+
+## Proposed Changes
+
+### Core Logic (Parsers e Hooks)
+
+#### [MODIFY] [StreamingParser.ts](file:///d:/Projects/funcoes_officehub/funcao-execel/src/modules/import-export/core/pipeline/StreamingParser.ts)
+- Diferenciar lógica entre arquivos CSV e Excel (.xlsx).
+- **Para CSV**: Utilizar `Papa.parse` com a API de [File](file:///d:/Projects/funcoes_officehub/funcao-execel/src/modules/import-export/components/upload/FileUploader.tsx#8-85) nativa em pedaços (chunks). Emitir progresso de linhas lidas.
+- **Para Excel**: Utilizar a biblioteca `xlsx`. Ler o arquivo usando `read(ab)`, extrair os nomes das colunas com `sheet_to_json({ header: 1 })` e preencher as primeiras linhas como preview.
+- Retornar o formato estruturado com `columns`, `previewRows` e progresso via callback.
+- Incluir cabeçalho descritivo conforme regra global.
+
+#### [MODIFY] [useImportPipeline.ts](file:///d:/Projects/funcoes_officehub/funcao-execel/src/modules/import-export/hooks/useImportPipeline.ts)
+- Atualizar [PipelineStatus](file:///d:/Projects/funcoes_officehub/funcao-execel/src/modules/import-export/hooks/useImportPipeline.ts#10-11) combinando os estados anteriores com os solicitados na issue: adicionar ou adaptar os estados para `idle | uploading | parsing | parsed | error`.
+- Criar estados no hook: `progress` (para a barra de progresso do parsing) e `previewRows` (para as linhas de pré-visualização).
+- Ao realizar o upload via `handleFileUpload`, escutar o callback do Parser para atualizar o progresso visível do parsing.
+- Incluir cabeçalho descritivo conforme regra global.
+
+---
+
+### Test Interface (Next.js Test Page)
+
+#### [NEW] [page.tsx](file:///d:/Projects/funcoes_officehub/funcao-execel/src/app/import-test/page.tsx)
+- Criar uma interface simples em React Server Components (ou `'use client'`) importando e renderizando o `<FileUploader />`.
+- Listar as colunas detectadas na UI (ex: `Nome do cliente`, `Telefone`, etc.).
+- Desenhar uma tabela simples exibindo os dados de `previewRows`.
+- Renderizar indicador de progresso enquanto o arquivo está sendo parseado.
+- Utilizar as classes globais ([globals.css](file:///d:/Projects/funcoes_officehub/funcao-execel/globals.css)) e manter uma estilização visual clara e amigável.
+- Incluir cabeçalho descritivo conforme regra global.
+
+## Verification Plan
+
+### Manual Verification
+1. Abrir a rota `/import-test` contendo a UI MVP no navegador local.
+2. Fazer upload de um arquivo **CSV** contendo várias colunas preenchidas e algumas dezenas de linhas.
+3. Observar visualmente o estado alterando para `parsing`, exibindo o indicador de progresso, e posteriormente `parsed`.
+4. Verificar se a tabela de preview na tela contém amostras renais e correspondentes ao CSV.
+5. Repetir o upload utilizando um arquivo **Excel (.xlsx)** e garantir que a primeira planilha seja extraída listando as colunas e preview corretamente.

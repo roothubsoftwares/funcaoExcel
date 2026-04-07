@@ -1,0 +1,9 @@
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pandas>=2.2.0
+openpyxl>=3.1.2
+chardet>=5.2.0
+python-multipart>=0.0.9
+vobject>=0.9.6.1
+rapidfuzz>=3.0.0
+ftfy>=6.0.0
